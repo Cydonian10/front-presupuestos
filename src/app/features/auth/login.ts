@@ -33,6 +33,7 @@ export class Login {
   protected readonly paused = signal(false);
   protected readonly visible = signal(false);
   protected readonly attempted = signal(false);
+  
   protected readonly credentials = form(signal({ email: '', password: '' }), (fields) => {
     required(fields.email);
     email(fields.email);

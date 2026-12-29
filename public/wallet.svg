@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 390">
+  <title>Billetera GZUCK</title>
+  <defs>
+    <linearGradient id="leather" x1="0" y1="0" x2=".55" y2="1">
+      <stop stop-color="#a56847"/>
+      <stop offset=".22" stop-color="#81452f"/>
+      <stop offset=".75" stop-color="#552b24"/>
+      <stop offset="1" stop-color="#381c1b"/>
+    </linearGradient>
+    <linearGradient id="trim" x2="0" y2="1">
+      <stop stop-color="#d59763"/>
+      <stop offset=".5" stop-color="#995536"/>
+      <stop offset="1" stop-color="#51291e"/>
+    </linearGradient>
+    <linearGradient id="gold" x2=".25" y2="1">
+      <stop stop-color="#fffac2"/>
+      <stop offset=".48" stop-color="#ffde61"/>
+      <stop offset="1" stop-color="#ffad20"/>
+    </linearGradient>
+    <path id="shine" d="M0-17Q2-2 13 0Q2 2 0 17Q-2 2-13 0Q-2-2 0-17"/>
+    <g id="bill">
+      <rect width="180" height="92" rx="6" fill="#86f3c6"/>
+      <path fill="#29ba91" d="M9 21Q21 21 21 9H159Q159 21 171 21V71Q159 71 159 83H21Q21 71 9 71Z"/>
+      <circle cx="90" cy="46" r="29" fill="#88f6c6"/>
+      <path d="M98 35C83 25 77 44 90 46S97 68 81 57M90 27V65" stroke="#21ad84" fill="none" stroke-width="5" stroke-linecap="round"/>
+      <path d="M35 46h1m108 0h1" stroke="#86f3c6" stroke-width="12" stroke-linecap="round"/>
+    </g>
+    <path id="brand" d="M19 5C12-2 0 2 0 13S12 28 20 21V14H12
+      M29 3H47L29 24H47 M57 3V16C57 28 75 28 75 16V3
+      M104 6C96-3 85 3 85 14S97 28 104 21 M114 3V24 M131 3L115 16 M122 11L132 24"
+      stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+  </defs>
+  <ellipse cx="233" cy="360" rx="166" ry="12" fill="#041129" opacity=".19"/>
+  <g fill="#ffdf75">
+    <use href="#shine" x="73" y="108"/>
+    <use href="#shine" x="404" y="140"/>
+    <use href="#shine" transform="translate(208 43) scale(.6)"/>
+  </g>
+  <g fill="#acbfff">
+    <use href="#shine" transform="translate(38 249) scale(.68)"/>
+    <use href="#shine" transform="translate(359 62) scale(.55)"/>
+  </g>
+  <g transform="rotate(-6 230 230)">
+    <path d="M65 167Q65 124 106 124L350 102Q376 100 376 126V263H65Z" fill="#2b191b" stroke="url(#trim)" stroke-width="9"/>
+    <use href="#bill" transform="translate(140 133) rotate(-25)" />
+    <use href="#bill" transform="translate(182 106) rotate(-5)"/>
+    <rect x="66" y="156" width="322" height="183" rx="29" fill="#28161a"/>
+    <rect x="63" y="150" width="322" height="180" rx="28" fill="url(#leather)" stroke="url(#trim)" stroke-width="6"/>
+    <rect x="77" y="164" width="294" height="152" rx="17" fill="none" stroke="#e3b17c" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 7"/>
+    <path d="M90 155H254" stroke="#efba85" stroke-linecap="round" stroke-width="4" opacity=".75"/>
+    <g transform="translate(101 276) skewX(-10) scale(.82)">
+      <use href="#brand" y="2.5" stroke="#291514"/>
+      <use href="#brand" stroke="url(#gold)"/>
+    </g>
+    <path d="M393 210H345a38 38 0 0 0 0 76H384Q400 286 400 270V218Z" fill="#301718"/>
+    <path d="M384 190Q401 190 401 207V263Q401 277 387 277H345a37 37 0 0 1 0-74H376Q390 203 384 190" fill="url(#leather)" stroke="url(#trim)" stroke-width="4"/>
+    <path d="M391 212H345a28 28 0 0 0 0 56H391" stroke="#e3b17c" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 7" fill="none"/>
+    <circle cx="346" cy="242" r="20" fill="#3e201d"/>
+    <circle cx="346" cy="239" r="18" fill="url(#gold)" stroke="#ffe78d" stroke-width="2"/>
+    <path d="M335 237Q336 230 344 228" fill="none" stroke="#fffada" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

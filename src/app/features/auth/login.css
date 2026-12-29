@@ -3,86 +3,105 @@
   inset: 0;
   z-index: -1;
   mask-image: linear-gradient(transparent 5rem, black 9rem);
-  background: radial-gradient(
-    ellipse at 28% 52%,
-    color-mix(in srgb, var(--color-secondary) 13%, transparent),
-    transparent 48%
-  );
+  background: radial-gradient(ellipse at 28% 52%,
+      color-mix(in srgb, var(--color-secondary) 13%, transparent),
+      transparent 48%);
   overflow: hidden;
 }
+
 .rain img {
   position: absolute;
   top: -100px;
   animation: fall linear infinite;
   opacity: 0.72;
 }
+
 .rain img:nth-child(even) {
   opacity: 0.42;
   filter: blur(1px);
 }
+
 @keyframes fall {
   from {
     transform: translate(-30%, 0) rotate(var(--angle));
   }
+
   50% {
     transform: translate(15%, calc(50dvh + 50px)) rotate(calc(-1 * var(--angle)));
   }
+
   to {
     transform: translate(-30%, calc(100dvh + 100px)) rotate(var(--angle));
   }
 }
+
 .art {
   position: relative;
   width: min(100%, 28rem);
 }
+
+.pocket {
+  position: absolute;
+  inset: 0;
+  /* Sigue la inclinación del borde superior de la billetera. */
+  clip-path: polygon(0 0, 100% 0, 100% 32%, 0 44.5%);
+}
+
 .deposit {
   position: absolute;
-  left: 35%;
-  top: 7%;
+  left: 21%;
+  top: 8%;
   width: 17%;
   rotate: -12deg;
   animation: deposit 3.4s ease-in infinite;
 }
+
 @keyframes deposit {
   0% {
     translate: 0 -90%;
     opacity: 0;
   }
+
   28%,
   65% {
     translate: 0 0;
     opacity: 1;
   }
-  83%,
+
+  88%,
   100% {
-    translate: 0 145%;
-    clip-path: inset(0 0 100%);
-  }
-  72% {
-    clip-path: inset(0 0 0);
+    translate: 0 175%;
+    opacity: 1;
   }
 }
+
 .paused img {
   animation-play-state: paused;
 }
+
 @media (width < 48rem) {
   .art {
     width: min(42vw, 21dvh);
   }
+
   .rain img {
     scale: 0.65;
   }
 }
+
 @media (width < 48rem) and (height < 720px) {
   .art {
     display: none;
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
+
   .rain img,
   .deposit {
     animation-play-state: paused;
   }
+
   .deposit {
     animation: none;
   }
