@@ -1,3 +1,5 @@
+import { Profile } from './features/auth/profile/profile';
+import { SessionStore } from './core/session.store';
 import { CdkTrapFocus } from '@angular/cdk/a11y';
 import {
   Component,
@@ -19,11 +21,21 @@ import { ThemeToggle } from './shared/components/theme-toggle/theme-toggle';
 
 @Component({
   selector: 'app-layout',
-  imports: [CdkTrapFocus, Sidebar, RouterOutlet, ThemeToggle, LucideMenu, LucidePanelLeft, LucideX],
+  imports: [
+    Profile,
+    CdkTrapFocus,
+    Sidebar,
+    RouterOutlet,
+    ThemeToggle,
+    LucideMenu,
+    LucidePanelLeft,
+    LucideX,
+  ],
   templateUrl: './layout.html',
   styleUrl: './layout.css',
 })
 export class Layout {
+  protected readonly session = inject(SessionStore);
   private readonly injector = inject(Injector);
   private readonly router = inject(Router);
   protected readonly section = toSignal(

@@ -1,0 +1,108 @@
+<dialog
+  #dialog
+  aria-labelledby="profile-title"
+  class="modal backdrop:bg-black/55 backdrop:backdrop-blur-sm"
+>
+  @if (session.user(); as user) {
+    <section class="modal-box max-w-md border border-base-300 bg-base-100 p-6 sm:p-8">
+      <div class="flex items-center justify-between">
+        <h2 id="profile-title" class="text-2xl font-semibold">
+          {{ editing() ? 'Editar perfil' : 'Mi perfil' }}
+        </h2>
+        <button
+          class="btn btn-ghost btn-circle"
+          aria-label="Cerrar perfil"
+          (click)="dialog.close()"
+        >
+          <svg lucideX aria-hidden="true"></svg>
+        </button>
+      </div>
+      <div class="my-6 flex items-center gap-4">
+        <span
+          class="grid size-16 shrink-0 place-items-center rounded-full bg-primary text-primary-content text-2xl font-semibold"
+          >{{ session.initials() }}</span
+        >
+        <div class="min-w-0 wrap-anywhere">
+          <p class="text-xl font-medium">{{ session.name() }}</p>
+          <p class="text-base-content/70">{{ user.email }}</p>
+        </div>
+      </div>
+      @if (editing()) {
+        <form class="grid gap-4" (submit)="$event.preventDefault(); save()">
+          <label
+            >Nombres<input
+              class="input mt-1 w-full bg-base-200"
+              [formField]="fields.nombres"
+              autocomplete="given-name"
+          /></label>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <label
+              >Apellido paterno<input
+                class="input mt-1 w-full bg-base-200"
+                [formField]="fields.apellidoPaterno"
+            /></label>
+            <label
+              >Apellido materno<input
+                class="input mt-1 w-full bg-base-200"
+                [formField]="fields.apellidoMaterno"
+            /></label>
+          </div>
+          <label
+            >Fecha de nacimiento<input
+              type="date"
+              class="input mt-1 w-full bg-base-200"
+              [formField]="fields.fechaNacimiento"
+          /></label>
+          @if (error()) {
+            <p class="text-error" role="alert">{{ error() }}</p>
+          }
+          <div class="mt-2 flex gap-3">
+            <button
+              type="button"
+              class="btn btn-ghost"
+              [disabled]="busy()"
+              (click)="editing.set(false)"
+            >
+              Cancelar
+            </button>
+            <button type="submit" class="btn btn-primary flex-1" [disabled]="busy()">
+              {{ busy() ? 'Guardando…' : 'Guardar cambios' }}
+            </button>
+          </div>
+        </form>
+      } @else {
+        <dl class="grid grid-cols-2 gap-4 rounded-box bg-base-200 p-5 wrap-anywhere">
+          <div>
+            <dt class="text-sm text-base-content/65">Nacimiento</dt>
+            <dd>{{ (user.fechaNacimiento | date: 'dd/MM/yyyy') || 'Sin completar' }}</dd>
+          </div>
+          <div>
+            <dt class="text-sm text-base-content/65">Edad</dt>
+            <dd>{{ user.edad === null ? 'Sin completar' : user.edad + ' años' }}</dd>
+          </div>
+          <div>
+            <dt class="text-sm text-base-content/65">Cuenta</dt>
+            <dd>{{ user.roles.includes('ADMIN') ? 'Administrador' : 'Usuario' }}</dd>
+          </div>
+          <div>
+            <dt class="text-sm text-base-content/65">Correo</dt>
+            <dd>{{ user.emailConfirmed ? 'Verificado' : 'Sin verificar' }}</dd>
+          </div>
+        </dl>
+        @if (saved()) {
+          <p role="status" class="mt-3 text-success">Perfil actualizado.</p>
+        }
+        <button class="btn btn-primary mt-6 h-12 w-full text-base" (click)="edit()">
+          <svg lucidePencil [size]="18" aria-hidden="true"></svg>Editar perfil
+        </button>
+        <button
+          class="btn btn-ghost mt-2 w-full text-error"
+          (click)="dialog.close(); session.logout()"
+        >
+          <svg lucideLogOut [size]="18" aria-hidden="true"></svg>Cerrar sesión
+        </button>
+      }
+    </section>
+  }
+  <form method="dialog" class="modal-backdrop"><button aria-label="Cerrar">Cerrar</button></form>
+</dialog>

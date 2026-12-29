@@ -1,0 +1,7 @@
+{
+  "/api/**": {
+    "target": "http://localhost:5293",
+    "changeOrigin": true,
+    "pathRewrite": { "^/api": "" }
+  }
+}

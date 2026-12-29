@@ -1,8 +1,13 @@
+import { sessionGuard } from './core/guards/session.guard';
 import { Routes } from '@angular/router';
 
-import { Layout } from './layout';
-
 export const routes: Routes = [
+  {
+    path: 'auth/register',
+    data: { register: true },
+    title: 'Crear cuenta | Presupuestos',
+    loadComponent: () => import('./features/auth/login').then((m) => m.Login),
+  },
   {
     path: 'auth/login',
     title: 'Iniciar sesión | Presupuestos',
@@ -10,7 +15,8 @@ export const routes: Routes = [
   },
   {
     path: '',
-    component: Layout,
+    loadComponent: () => import('./layout').then((m) => m.Layout),
+    canActivate: [sessionGuard],
     children: [
       { path: '', title: 'Resumen', children: [] },
       { path: 'cuentas', title: 'Mis cuentas', children: [] },

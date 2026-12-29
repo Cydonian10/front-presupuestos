@@ -1,3 +1,5 @@
+import { provideHttpClient } from '@angular/common/http';
+import { SessionStore } from './core/session.store';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { routes } from './app.routes';
@@ -7,7 +9,19 @@ describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideRouter(routes)],
+      providers: [
+        provideHttpClient(),
+        provideRouter(routes),
+        {
+          provide: SessionStore,
+          useValue: {
+            loadProfile: async () => true,
+            user: () => null,
+            initials: () => 'G',
+            name: () => 'Gabriel',
+          },
+        },
+      ],
     }).compileComponents();
   });
 
