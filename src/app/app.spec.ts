@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { routes } from './app.routes';
 import { App } from './app';
 
@@ -19,8 +19,27 @@ describe('App', () => {
 
   it('should render title', async () => {
     const fixture = TestBed.createComponent(App);
+    await TestBed.inject(Router).navigateByUrl('/');
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('h1')?.textContent).toContain('Presupuestos');
+  });
+
+  it('shows the login without the sidebar and restores the layout on navigation', async () => {
+    const fixture = TestBed.createComponent(App);
+    const router = TestBed.inject(Router);
+    const page = fixture.nativeElement as HTMLElement;
+    await router.navigateByUrl('/auth/login');
+    await fixture.whenStable();
+    expect(page.querySelector('aside')).toBeNull();
+    expect(page.querySelector('h1')?.textContent).toContain('Iniciar sesión');
+    page.querySelector('form')!.requestSubmit();
+    await fixture.whenStable();
+    expect(page.querySelector('#email-error')?.textContent).toContain('correo electrónico válido');
+    expect(page.querySelector('#password-error')?.textContent).toContain('Ingresa tu contraseña');
+    await router.navigateByUrl('/cuentas');
+    await fixture.whenStable();
+    expect(page.querySelector('aside')).toBeTruthy();
+    expect(page.querySelector('header')?.textContent).toContain('Mis cuentas');
   });
 });

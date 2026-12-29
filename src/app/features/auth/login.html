@@ -1,0 +1,122 @@
+<main class="relative isolate flex min-h-dvh flex-col overflow-hidden" [class.paused]="paused()">
+  <div aria-hidden="true" class="rain">
+    @for (piece of rain; track $index) {
+      <img
+        [src]="$index % 3 === 0 ? 'bill.svg' : 'coin.svg'"
+        alt=""
+        [style.left.%]="piece[0]"
+        [style.width.px]="piece[1]"
+        [style.animation-duration.s]="piece[2]"
+        [style.animation-delay.s]="-piece[2] * piece[3]"
+        [style.--angle]="piece[4] + 'deg'"
+      />
+    }
+  </div>
+  <header class="flex items-center gap-2 px-5 py-6 sm:px-[6%] sm:py-9">
+    <div class="grid size-11 place-items-center rounded-field bg-primary text-primary-content">
+      <svg lucideTrendingUp [size]="26" aria-hidden="true"></svg>
+    </div>
+    <div class="mr-auto">
+      <p class="text-xl font-semibold leading-tight tracking-tight">Presupuestos</p>
+      <p class="text-xs text-base-content/70">Finanzas personales</p>
+    </div>
+    <button
+      class="btn btn-square btn-outline border-base-300 motion-reduce:hidden"
+      [attr.aria-label]="paused() ? 'Reanudar animación' : 'Pausar animación'"
+      (click)="paused.set(!paused())"
+    >
+      @if (paused()) {
+        <svg lucidePlay [size]="18" aria-hidden="true"></svg>
+      } @else {
+        <svg lucidePause [size]="18" aria-hidden="true"></svg>
+      }
+    </button>
+    <app-theme-toggle />
+  </header>
+  <div
+    class="mx-auto grid w-full max-w-6xl flex-1 items-center justify-items-center gap-6 px-5 pb-12 md:grid-cols-2 md:gap-10 md:px-10 md:pb-24"
+  >
+    <div class="art" aria-hidden="true">
+      <img src="piggy.svg" alt="" class="w-full" />
+      <img src="coin.svg" alt="" class="deposit" />
+    </div>
+    <section
+      class="w-full max-w-[27rem] rounded-box border border-base-300 bg-base-200 p-6 shadow-xl sm:p-10"
+    >
+      <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">Iniciar sesión</h1>
+      <p class="mt-2 text-base-content/75">Ingresa tus datos para acceder a tu espacio.</p>
+      <form
+        class="mt-8 grid gap-5"
+        novalidate
+        (submit)="$event.preventDefault(); attempted.set(true)"
+        (input)="attempted.set(false)"
+      >
+        <div>
+          <label for="email" class="font-medium">Correo electrónico</label>
+          <div
+            class="input mt-2 h-12 w-full gap-3 border-base-300 bg-base-100 text-base focus-within:outline-primary"
+          >
+            <svg lucideMail class="text-base-content/60" [size]="19" aria-hidden="true"></svg>
+            <input
+              id="email"
+              type="email"
+              autocomplete="username"
+              placeholder="tu@correo.com"
+              [formField]="credentials.email"
+              aria-describedby="email-error"
+            />
+          </div>
+          <p id="email-error" class="text-sm text-error" aria-live="polite">
+            @if (attempted() && credentials.email().invalid()) {
+              Ingresa un correo electrónico válido.
+            }
+          </p>
+        </div>
+        <div>
+          <label for="password" class="font-medium">Contraseña</label>
+          <div
+            class="input mt-2 h-12 w-full gap-3 border-base-300 bg-base-100 pr-1 text-base focus-within:outline-primary"
+          >
+            <svg
+              lucideLockKeyhole
+              class="text-base-content/60"
+              [size]="19"
+              aria-hidden="true"
+            ></svg>
+            <input
+              id="password"
+              [type]="visible() ? 'text' : 'password'"
+              autocomplete="current-password"
+              placeholder="Ingresa tu contraseña"
+              [formField]="credentials.password"
+              aria-describedby="password-error"
+            />
+            <button
+              type="button"
+              class="btn btn-ghost btn-square text-base-content/70"
+              (click)="visible.set(!visible())"
+              [attr.aria-label]="visible() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+            >
+              @if (visible()) {
+                <svg lucideEyeOff [size]="19" aria-hidden="true"></svg>
+              } @else {
+                <svg lucideEye [size]="19" aria-hidden="true"></svg>
+              }
+            </button>
+          </div>
+          <p id="password-error" class="text-sm text-error" aria-live="polite">
+            @if (attempted() && credentials.password().invalid()) {
+              Ingresa tu contraseña.
+            }
+          </p>
+        </div>
+        <button class="btn btn-primary mt-3 h-12 w-full text-base" type="submit">
+          Iniciar sesión <svg lucideArrowRight [size]="20" aria-hidden="true"></svg>
+        </button>
+        @if (attempted() && credentials().valid()) {
+          <p role="status">El inicio de sesión aún no está disponible.</p>
+        }
+      </form>
+    </section>
+  </div>
+</main>

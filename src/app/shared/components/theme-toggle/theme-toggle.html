@@ -1,0 +1,11 @@
+<button
+  class="btn btn-square btn-outline border-base-300"
+  [attr.aria-label]="theme() === 'dark' ? 'Activar tema claro' : 'Activar tema oscuro'"
+  (click)="setTheme(theme() === 'dark' ? 'light' : 'dark')"
+>
+  @if (theme() === 'dark') {
+    <svg lucideSun [size]="20" aria-hidden="true"></svg>
+  } @else {
+    <svg lucideMoon [size]="20" aria-hidden="true"></svg>
+  }
+</button>
