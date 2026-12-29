@@ -1,29 +1,74 @@
-<main class="grid min-h-dvh place-content-center justify-items-center gap-8 px-4">
-  <svg viewBox="0 0 240 155" class="w-56" aria-hidden="true">
-    <g stroke="#10223b" stroke-width="4" stroke-linejoin="round" transform="rotate(-7 120 80)">
-      <rect x="54" y="42" width="128" height="91" rx="15" fill="#ed9425"/>
-      <rect x="73" y="26" width="95" height="61" rx="8" fill="#ff8073" transform="rotate(-10 120 60)"/>
-      <rect x="81" y="30" width="96" height="62" rx="8" fill="#899bff" transform="rotate(10 120 60)"/>
-      <path d="M54 55Q57 64 71 64H175Q187 64 187 76V123Q187 137 173 137H70Q54 137 54 121Z" fill="var(--color-primary)"/>
-      <rect x="63" y="73" width="115" height="55" rx="8" stroke-width="2" stroke-dasharray="4 4" stroke-opacity=".5" fill="none"/>
-      <path d="M191 86H161a14 14 0 0 0 0 28h30Z" fill="#fff6dc"/>
-      <circle cx="162" cy="100" r="3"/>
-    </g>
-    <path fill="var(--color-accent)" d="M35 44l4 12 11 4-11 4-4 12-4-12-11-4 11-4Z"/>
-    <path fill="var(--color-secondary)" d="M205 18l5 15 13 5-13 5-5 15-5-15-13-5 13-5Z"/>
-    <circle cx="215" cy="108" r="5" fill="var(--color-primary)"/>
-    <circle cx="24" cy="107" r="4" fill="var(--color-secondary)"/>
-  </svg>
-  <h1 class="text-[clamp(2rem,10vw,5rem)] leading-none font-semibold tracking-tight">Presupuestos</h1>
-  <div role="group" aria-label="Tema" class="flex gap-1 rounded-2xl border border-base-300 bg-base-200 p-1.5">
-    <button class="btn w-28" [class.btn-primary]="theme() === 'light'" [class.btn-ghost]="theme() !== 'light'"
-      [attr.aria-pressed]="theme() === 'light'" (click)="setTheme('light')">
-      <svg lucideSun aria-hidden="true"></svg> Claro
+<div
+  class="flex min-h-dvh"
+  (window:resize)="mobileOpen() && !mobileToggle.offsetWidth && closeMenu()"
+>
+  <button
+    class="fixed inset-0 z-20 bg-black/45 transition-opacity duration-300 motion-reduce:transition-none lg:hidden"
+    [class.opacity-0]="!mobileOpen()"
+    [class.pointer-events-none]="!mobileOpen()"
+    tabindex="-1"
+    aria-hidden="true"
+    (click)="closeMenu()"
+  ></button>
+  <aside
+    id="sidebar"
+    aria-label="Menú de navegación"
+    [class.open]="mobileOpen()"
+    [class.collapsed]="!expanded()"
+    [cdkTrapFocus]="mobileOpen()"
+    (keydown.escape)="closeMenu()"
+  >
+    <button
+      #closeButton
+      class="btn btn-ghost btn-square absolute right-2 top-5 lg:hidden"
+      aria-label="Cerrar menú"
+      (click)="closeMenu()"
+    >
+      <svg lucideX aria-hidden="true"></svg>
     </button>
-    <button class="btn w-28" [class.btn-primary]="theme() === 'dark'" [class.btn-ghost]="theme() !== 'dark'"
-      [attr.aria-pressed]="theme() === 'dark'" (click)="setTheme('dark')">
-      <svg lucideMoon aria-hidden="true"></svg> Oscuro
-    </button>
+    <app-sidebar (navigate)="closeMenu()" />
+  </aside>
+  <div class="min-w-0 flex-1" [inert]="mobileOpen()">
+    <header
+      class="navbar sticky top-0 z-10 gap-3 border-b border-base-300 bg-base-100 px-3 lg:px-6"
+    >
+      <button
+        class="btn btn-ghost btn-square lg:hidden"
+        aria-label="Abrir menú"
+        #mobileToggle
+        aria-controls="sidebar"
+        [attr.aria-expanded]="mobileOpen()"
+        (click)="mobileOpen.set(true)"
+      >
+        <svg lucideMenu aria-hidden="true"></svg>
+      </button>
+      <button
+        class="btn btn-ghost btn-square hidden lg:inline-flex"
+        aria-controls="sidebar"
+        [attr.aria-expanded]="expanded()"
+        [attr.aria-label]="expanded() ? 'Ocultar menú' : 'Mostrar menú'"
+        (click)="expanded.set(!expanded())"
+      >
+        <svg lucidePanelLeft [size]="21" aria-hidden="true"></svg>
+      </button>
+      <div class="breadcrumbs text-base">
+        <ul>
+          <li class="hidden text-base-content/60 sm:block">Mi espacio</li>
+          <li class="font-medium">{{ section() ?? 'Resumen' }}</li>
+        </ul>
+      </div>
+      <button
+        class="btn btn-square btn-outline border-base-300 ml-auto"
+        [attr.aria-label]="theme() === 'dark' ? 'Activar tema claro' : 'Activar tema oscuro'"
+        (click)="setTheme(theme() === 'dark' ? 'light' : 'dark')"
+      >
+        @if (theme() === 'dark') {
+          <svg lucideSun [size]="20" aria-hidden="true"></svg>
+        } @else {
+          <svg lucideMoon [size]="20" aria-hidden="true"></svg>
+        }
+      </button>
+    </header>
+    <main><router-outlet /></main>
   </div>
-</main>
-<router-outlet />
+</div>

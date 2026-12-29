@@ -1,5 +1,53 @@
-main {
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='16'%3E%3Cpath d='M-8 3 0 11 8 3 16 11 24 3 32 11 40 3' stroke='%23e89536' stroke-width='3' fill='none'/%3E%3C/svg%3E") repeat-x center 10px,
-    radial-gradient(ellipse at center, color-mix(in srgb, var(--color-secondary) 10%, transparent), transparent 65%);
+aside {
+  --panel-width: min(20rem, 95vw);
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 30;
+  width: var(--panel-width);
+  height: 100dvh;
+  overflow: hidden;
+  visibility: hidden;
+  translate: -100% 0;
+  transition:
+    translate 280ms ease-out,
+    visibility 0s 280ms;
+}
+
+app-sidebar {
+  width: var(--panel-width);
+  border-right: 1px solid var(--color-base-300);
+  overscroll-behavior: contain;
+}
+
+@media (width < 64rem) {
+  aside.open {
+    visibility: visible;
+    translate: 0;
+    transition-delay: 0s;
+  }
+}
+
+@media (width >= 64rem) {
+  aside {
+    --panel-width: 16rem;
+    position: sticky;
+    flex-shrink: 0;
+    visibility: visible;
+    translate: none;
+    transition:
+      width 280ms ease-in-out,
+      visibility 0s;
+  }
+
+  aside.collapsed {
+    width: 0;
+    visibility: hidden;
+    transition-delay: 0s, 280ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  aside {
+    transition: none;
+  }
 }

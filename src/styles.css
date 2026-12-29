@@ -13,7 +13,8 @@
   --font-sans: 'Fredoka', system-ui, sans-serif;
 }
 
-:root, [data-theme] {
+:root,
+[data-theme] {
   --radius-field: 0.75rem;
   --radius-box: 1.25rem;
   --radius-selector: 0.5rem;
@@ -24,7 +25,8 @@
   --color-neutral-content: #fffaf0;
 }
 
-:root, [data-theme='dark'] {
+:root,
+[data-theme='dark'] {
   --color-base-100: #0a1b30;
   --color-base-200: #122942;
   --color-base-300: #243f5e;
@@ -62,6 +64,12 @@
   --color-success-content: #fff;
   --color-warning-content: #fff;
   --color-error-content: #fff;
+}
+
+@media (width < 64rem) {
+  html:has(#sidebar.open) {
+    overflow: hidden;
+  }
 }
 
 body {
