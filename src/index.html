@@ -1,8 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="es" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <title>FrontPresupuestos</title>
+  <title>Presupuestos</title>
+  <script>
+    try {
+      if (localStorage.getItem("presupuestos.theme") === "light") {
+        document.documentElement.dataset.theme = "light";
+      }
+    } catch {}
+  </script>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.ico">

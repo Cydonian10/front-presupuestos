@@ -1,3 +1,73 @@
-/* You can add global styles to this file, and also import other style files */
-
+@import '@fontsource/fredoka/300.css';
+@import '@fontsource/fredoka/400.css';
+@import '@fontsource/fredoka/500.css';
+@import '@fontsource/fredoka/600.css';
+@import '@angular/cdk/overlay-prebuilt.css';
 @import 'tailwindcss';
+
+@plugin 'daisyui' {
+  themes: dark --default, light;
+}
+
+@theme {
+  --font-sans: 'Fredoka', system-ui, sans-serif;
+}
+
+:root, [data-theme] {
+  --radius-field: 0.75rem;
+  --radius-box: 1.25rem;
+  --radius-selector: 0.5rem;
+  --depth: 0;
+  --noise: 0;
+  --color-primary-content: #10223b;
+  --color-neutral: #203956;
+  --color-neutral-content: #fffaf0;
+}
+
+:root, [data-theme='dark'] {
+  --color-base-100: #0a1b30;
+  --color-base-200: #122942;
+  --color-base-300: #243f5e;
+  --color-base-content: #fff9eb;
+  --color-primary: #ffcf47;
+  --color-secondary: #9fafff;
+  --color-accent: #ff877a;
+  --color-info: #79d6ff;
+  --color-success: #6be1b6;
+  --color-warning: #ffb56d;
+  --color-error: #ff8999;
+  --color-secondary-content: #101d3c;
+  --color-accent-content: #36121c;
+  --color-info-content: #082338;
+  --color-success-content: #06362c;
+  --color-warning-content: #381f0c;
+  --color-error-content: #400e20;
+}
+
+[data-theme='light'] {
+  --color-base-100: #fffbf0;
+  --color-base-200: #f7efd9;
+  --color-base-300: #e7dcc2;
+  --color-base-content: #142d4b;
+  --color-primary: #ffbf29;
+  --color-secondary: #4459c3;
+  --color-accent: #bb3940;
+  --color-info: #096898;
+  --color-success: #087457;
+  --color-warning: #994700;
+  --color-error: #bb2346;
+  --color-secondary-content: #fff;
+  --color-accent-content: #fff;
+  --color-info-content: #fff;
+  --color-success-content: #fff;
+  --color-warning-content: #fff;
+  --color-error-content: #fff;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-base-100);
+  color: var(--color-base-content);
+  background-image: radial-gradient(color-mix(in srgb, currentColor 8%, transparent) 0.8px, transparent 1px);
+  background-size: 7px 7px;
+}
