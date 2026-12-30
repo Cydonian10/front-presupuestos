@@ -1,29 +1,28 @@
-import { sessionGuard } from './core/guards/session.guard';
+import { resumenRoute } from './modules/resumen/resumen.routes';
+import { cuentasRoute } from './modules/cuentas/cuentas.routes';
+import { movimientosRoute } from './modules/movimientos/movimientos.routes';
+import { presupuestosRoute } from './modules/presupuestos/presupuestos.routes';
+import { categoriasRoute } from './modules/categorias/categorias.routes';
+import { configuracionRoute } from './modules/configuracion/configuracion.routes';
+import { sessionGuard } from './modules/auth/guards/session.guard';
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
   {
-    path: 'auth/register',
-    data: { register: true },
-    title: 'Crear cuenta | Presupuestos',
-    loadComponent: () => import('./features/auth/login').then((m) => m.Login),
-  },
-  {
-    path: 'auth/login',
-    title: 'Iniciar sesión | Presupuestos',
-    loadComponent: () => import('./features/auth/login').then((m) => m.Login),
+    path: 'auth',
+    loadChildren: () => import('./modules/auth/auth.routes').then((m) => m.authRoutes),
   },
   {
     path: '',
-    loadComponent: () => import('./layout').then((m) => m.Layout),
+    loadComponent: () => import('./layout/layout').then((m) => m.Layout),
     canActivate: [sessionGuard],
     children: [
-      { path: '', title: 'Resumen', children: [] },
-      { path: 'cuentas', title: 'Mis cuentas', children: [] },
-      { path: 'movimientos', title: 'Movimientos', children: [] },
-      { path: 'presupuestos', title: 'Presupuestos', children: [] },
-      { path: 'categorias', title: 'Categorías', children: [] },
-      { path: 'configuracion', title: 'Configuración', children: [] },
+      resumenRoute,
+      cuentasRoute,
+      movimientosRoute,
+      presupuestosRoute,
+      categoriasRoute,
+      configuracionRoute,
     ],
   },
 ];
