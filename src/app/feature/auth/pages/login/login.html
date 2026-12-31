@@ -1,0 +1,43 @@
+<app-auth-layout>
+  <section
+    class="w-full max-w-[27rem] rounded-box border border-base-300 bg-base-200 p-6 shadow-xl sm:p-10"
+  >
+    <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">Iniciar sesión</h1>
+    <p class="mt-2 text-base-content/75">Ingresa tus datos para acceder a tu espacio.</p>
+    @if (params['created']) {
+      <p class="mt-3 text-success" role="status">Cuenta creada. Ya puedes iniciar sesión.</p>
+    }
+    <form
+      class="mt-8 grid gap-5"
+      novalidate
+      (submit)="$event.preventDefault(); submit()"
+      (input)="attempted.set(false); error.set('')"
+    >
+      <app-credential-fields
+        [fields]="credentials"
+        [attempted]="attempted()"
+        autocomplete="current-password"
+      />
+      @if (error()) {
+        <p class="text-error" role="alert">{{ error() }}</p>
+      }
+      <button class="btn btn-primary mt-1 h-12 w-full text-base" type="submit" [disabled]="busy()">
+        Iniciar sesión
+        @if (busy()) {
+          <span class="loading loading-spinner loading-sm"></span>
+        } @else {
+          <svg lucideArrowRight [size]="20" aria-hidden="true"></svg>
+        }
+      </button>
+    </form>
+    <p class="mt-6 text-center text-base-content/75">
+      ¿Aún no tienes cuenta?
+      <a
+        class="link link-hover font-medium text-secondary"
+        routerLink="/auth/register"
+        [queryParams]="{ returnUrl: params['returnUrl'] }"
+        >Regístrate</a
+      >
+    </p>
+  </section>
+</app-auth-layout>

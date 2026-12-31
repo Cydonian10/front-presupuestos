@@ -2,17 +2,22 @@
 
 ## Screaming Architecture en Angular
 
-Busca primero la funcionalidad en `src/app/modules/`. Cada carpeta agrupa el
+Busca primero la funcionalidad en `src/app/feature/`. Cada carpeta agrupa el
 código de una sección. Usamos componentes standalone de Angular y rutas por
-funcionalidad. El nombre `modules` describe la organización de archivos.
+funcionalidad.
 
 - `auth/` contiene acceso, registro, perfil y sesión.
 - `resumen/`, `cuentas/`, `movimientos/`, `presupuestos/`, `categorias/` y
   `configuracion/` tienen por ahora su ruta y título. Añade la página de cada
   sección a su propio directorio cuando la implementes.
-- `core/` reúne elementos independientes del negocio que se reutilizan en
+- `src/app/shared/components/` reúne elementos independientes del negocio que se reutilizan en
   distintas secciones, como el selector de tema.
-- `src/app/layout/` contiene el marco de navegación y la barra lateral.
+- `src/app/layouts/` contiene el marco de navegación y la barra lateral.
+
+Cada funcionalidad tiene un alias en `tsconfig.json`, por ejemplo
+`@auth/services/auth-api`. Usa `@shared/components/` para los componentes
+compartidos y `@layouts/` para la navegación general. El marco de acceso y
+registro vive en `@auth/layout/auth-layout/`.
 
 ### Reglas para organizar una funcionalidad
 
@@ -20,42 +25,24 @@ funcionalidad. El nombre `modules` describe la organización de archivos.
 | ------------- | --------------------------------------------------------------------------------------------------- |
 | `pages/`      | Pantallas que componen la vista, validan formularios y reciben eventos.                             |
 | `components/` | Controles, secciones y diálogos. Para componentes reutilizables usa entradas y salidas.             |
-| `facades/`    | Coordinación de un flujo de pantalla, incluyendo peticiones, estado de carga, errores y navegación. |
-| `state/`      | Stores con Signals para datos compartidos, valores derivados y acciones que los actualizan.         |
 | `services/`   | Clientes HTTP y servicios que agrupan operaciones relacionadas.                                     |
-| `models/`     | Tipos e interfaces de los datos.                                                                    |
+| `interfaces/` | Tipos e interfaces de los datos.                                                                    |
 | `utils/`      | Funciones puras, por ejemplo validaciones o cálculos.                                               |
 
 Crea solo los directorios que tengan código. Mantén las rutas junto a su
 funcionalidad en `<nombre>.routes.ts`.
 
-1. Si una pantalla coordina varias API, dale una fachada por flujo. Regístrala
-   en `providers` de la página para que el estado temporal se descarte al salir.
-   Una vista sencilla puede consumir directamente un servicio o store.
-2. Si la fachada crece, separa las operaciones por responsabilidad. Por ejemplo,
-   al crear un presupuesto, un servicio puede cargar cuentas y categorías,
-   un store manejar las partidas y una función pura calcular el total.
-   La fachada coordina la carga y el guardado. El listado puede tener su propia
-   fachada si necesita filtros, paginación y otras operaciones.
-3. Mantén el estado en el ámbito más pequeño que lo necesite. Un borrador que
-   solo usa una página puede tener su store en los `providers` de la página.
-   Reserva `providedIn: 'root'` para estado global como la sesión.
-4. Expón señales de solo lectura y deriva valores con `computed`. Actualiza
-   el estado mediante acciones. Evita duplicar el mismo dato en la fachada y
-   el store. Conserva en el componente los detalles visuales como mostrar
-   una contraseña o abrir un diálogo.
+Las páginas llaman directamente a los servicios y manejan sus formularios,
+errores y navegación. Los componentes comparten datos mediante entradas y salidas.
 
 ### Ejemplo en auth
 
-`pages/login/login.ts` registra `LoginFacade` y llama a `facade.submit(datos)`.
-La [fachada](src/app/modules/auth/facades/login.facade.ts) gestiona el envío,
-los errores y la redirección. Para registrar una cuenta usa `AuthApi`. Para
-iniciar sesión llama al [store](src/app/modules/auth/state/auth.store.ts).
-
-El perfil, el layout, la barra lateral y el guard comparten `AuthStore`.
-El store expone `user()`, `name()` e `initials()`. Las peticiones HTTP viven en
-`services/auth-api.ts`. El interceptor usa `services/auth-tokens.ts` para
-compartir la renovación entre peticiones simultáneas.
+Las páginas `Login` y `Register` tienen formularios independientes y llaman a
+`AuthApi`. Comparten los campos de correo y contraseña en `CredentialFields`. `AuthTokens`
+guarda los tokens y comparte la renovación entre peticiones simultáneas.
+Al entrar a una ruta privada, `profileResolver` carga el perfil o redirige
+al inicio de sesión conservando la URL solicitada. El layout recibe el perfil
+y actualiza el nombre y las iniciales cuando se edita desde el diálogo.
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.0.1.
 

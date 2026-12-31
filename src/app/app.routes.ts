@@ -1,21 +1,21 @@
-import { resumenRoute } from './modules/resumen/resumen.routes';
-import { cuentasRoute } from './modules/cuentas/cuentas.routes';
-import { movimientosRoute } from './modules/movimientos/movimientos.routes';
-import { presupuestosRoute } from './modules/presupuestos/presupuestos.routes';
-import { categoriasRoute } from './modules/categorias/categorias.routes';
-import { configuracionRoute } from './modules/configuracion/configuracion.routes';
-import { sessionGuard } from './modules/auth/guards/session.guard';
+import { resumenRoute } from '@resumen/resumen.routes';
+import { cuentasRoute } from '@cuentas/cuentas.routes';
+import { movimientosRoute } from '@movimientos/movimientos.routes';
+import { presupuestosRoute } from '@presupuestos/presupuestos.routes';
+import { categoriasRoute } from '@categorias/categorias.routes';
+import { configuracionRoute } from '@configuracion/configuracion.routes';
+import { profileResolver } from '@auth/resolvers/profile.resolver';
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
   {
     path: 'auth',
-    loadChildren: () => import('./modules/auth/auth.routes').then((m) => m.authRoutes),
+    loadChildren: () => import('@auth/auth.routes').then((m) => m.authRoutes),
   },
   {
     path: '',
-    loadComponent: () => import('./layout/layout').then((m) => m.Layout),
-    canActivate: [sessionGuard],
+    loadComponent: () => import('@layouts/layout').then((m) => m.Layout),
+    resolve: { profile: profileResolver },
     children: [
       resumenRoute,
       cuentasRoute,

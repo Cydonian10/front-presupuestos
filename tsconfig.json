@@ -12,7 +12,18 @@
     "experimentalDecorators": true,
     "importHelpers": true,
     "target": "ES2022",
-    "module": "preserve"
+    "module": "preserve",
+    "paths": {
+      "@auth/*": ["./src/app/feature/auth/*"],
+      "@categorias/*": ["./src/app/feature/categorias/*"],
+      "@configuracion/*": ["./src/app/feature/configuracion/*"],
+      "@cuentas/*": ["./src/app/feature/cuentas/*"],
+      "@movimientos/*": ["./src/app/feature/movimientos/*"],
+      "@presupuestos/*": ["./src/app/feature/presupuestos/*"],
+      "@resumen/*": ["./src/app/feature/resumen/*"],
+      "@shared/*": ["./src/app/shared/*"],
+      "@layouts/*": ["./src/app/layouts/*"]
+    }
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,
