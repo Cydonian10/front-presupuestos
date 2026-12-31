@@ -12,7 +12,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { Sidebar } from '@layouts/sidebar/sidebar';
+import { Sidebar } from '@layouts/admin-layout/sidebar/sidebar';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { filter, map } from 'rxjs';
 import { ActivatedRoute, NavigationEnd, Router, RouterOutlet } from '@angular/router';
@@ -21,7 +21,7 @@ import { LucideMenu, LucidePanelLeft, LucideX } from '@lucide/angular';
 import { ThemeToggle } from '@shared/components/theme-toggle/theme-toggle';
 
 @Component({
-  selector: 'app-layout',
+  selector: 'app-admin-layout',
   imports: [
     Profile,
     CdkTrapFocus,
@@ -32,10 +32,10 @@ import { ThemeToggle } from '@shared/components/theme-toggle/theme-toggle';
     LucidePanelLeft,
     LucideX,
   ],
-  templateUrl: './layout.html',
-  styleUrl: './layout.css',
+  templateUrl: './admin-layout.html',
+  styleUrl: './admin-layout.css',
 })
-export class Layout {
+export class AdminLayout {
   protected readonly user = signal<UserProfile>(inject(ActivatedRoute).snapshot.data['profile']);
   protected readonly name = computed(() => {
     const user = this.user();

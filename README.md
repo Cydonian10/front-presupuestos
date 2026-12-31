@@ -12,7 +12,7 @@ funcionalidad.
   sección a su propio directorio cuando la implementes.
 - `src/app/shared/components/` reúne elementos independientes del negocio que se reutilizan en
   distintas secciones, como el selector de tema.
-- `src/app/layouts/` contiene el marco de navegación y la barra lateral.
+- `src/app/layouts/admin-layout/` contiene el marco administrativo y su barra lateral.
 
 Cada funcionalidad tiene un alias en `tsconfig.json`, por ejemplo
 `@auth/services/auth-api`. Usa `@shared/components/` para los componentes

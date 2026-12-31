@@ -14,7 +14,7 @@ export const routes: Routes = [
   },
   {
     path: '',
-    loadComponent: () => import('@layouts/layout').then((m) => m.Layout),
+    loadComponent: () => import('@layouts/admin-layout/admin-layout').then((m) => m.AdminLayout),
     resolve: { profile: profileResolver },
     children: [
       resumenRoute,

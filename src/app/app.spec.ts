@@ -10,7 +10,7 @@ import { App } from './app';
 describe('App', () => {
   beforeAll(async () => {
     // Cargar el layout diferido antes de medir la navegación y el renderizado.
-    await import('@layouts/layout');
+    await import('@layouts/admin-layout/admin-layout');
   }, 15000);
 
   const api = {
